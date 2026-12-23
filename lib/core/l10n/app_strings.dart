@@ -19,6 +19,12 @@ class AppStrings {
     return AppStrings(lang);
   }
 
+  /// Lectura puntual sin suscripción para callbacks (`onPressed`, diálogos, etc.).
+  static AppStrings read(BuildContext context) {
+    final lang = context.read<LocaleCubit?>()?.state ?? AppLanguage.es;
+    return AppStrings(lang);
+  }
+
   /// Helper interno que selecciona el texto correspondiente al idioma activo.
   String _t({required String es, required String qu, required String en}) {
     return switch (language) {
@@ -317,6 +323,208 @@ class AppStrings {
         es: 'Esta sección está disponible solo para personal Técnico o Administrador de la RCU.',
         qu: 'Kayqa RCU allichaqkunapaq hinaspa kamachiqkunapaqlla.',
         en: 'This section is available only to RCU Technicians or Administrators.',
+      );
+
+  // --- Prioridades del ticket (Bloques 3–6) ---
+  String priorityLabel(String priorityName) => switch (priorityName) {
+        'low' => _t(es: 'Baja', qu: 'Pisi', en: 'Low'),
+        'high' => _t(es: 'Alta', qu: 'Hatun', en: 'High'),
+        'critical' => _t(es: 'Crítica', qu: 'Ancha utqay', en: 'Critical'),
+        _ => _t(es: 'Normal', qu: 'Chawpi', en: 'Normal'),
+      };
+
+  // --- Bandeja, Mis Reportes, Formulario y Detalle (Bloque 5) ---
+  String get boardSubtitle => _t(
+        es: 'Incidencias técnicas activas en la UNSAAC',
+        qu: 'UNSAACpi kunan sasachakuykuna',
+        en: 'Active technical incidents at UNSAAC',
+      );
+
+  String get myReportsSubtitle => _t(
+        es: 'Seguimiento de tus incidencias enviadas a la RCU',
+        qu: 'RCUman apachisqayki willakuykuna qhaway',
+        en: 'Track incidents you reported to RCU',
+      );
+
+  String get searchTicketsHint => _t(
+        es: 'Buscar por código, título o pabellón...',
+        qu: 'Maskhay código, suti utaq wasiwan...',
+        en: 'Search by code, title, or building...',
+      );
+
+  String get filterAll => _t(es: 'Todos', qu: 'Llapan', en: 'All');
+  String get clearFilters => _t(
+        es: 'Limpiar filtros',
+        qu: 'Maskhayta pichay',
+        en: 'Clear filters',
+      );
+
+  String get newReportAction => _t(
+        es: 'Nuevo reporte',
+        qu: 'Musuq willakuy',
+        en: 'New report',
+      );
+
+  String get scanQrTooltip => _t(
+        es: 'Escanear código QR',
+        qu: 'QR qhaway',
+        en: 'Scan QR code',
+      );
+
+  String get tabMyCreated => _t(
+        es: 'Mis reportes',
+        qu: 'Willakuyniykuna',
+        en: 'My reports',
+      );
+
+  String get tabAssignedToMe => _t(
+        es: 'Asignados a mí',
+        qu: 'Ñuqaman qusqa',
+        en: 'Assigned to me',
+      );
+
+  String get unassignedLabel => _t(
+        es: 'Sin asignar',
+        qu: 'Mana qusqachu',
+        en: 'Unassigned',
+      );
+
+  String get emptyTicketsTitle => _t(
+        es: 'No hay incidencias para mostrar',
+        qu: 'Mana sasachakuykuna kanchu',
+        en: 'No incidents to show',
+      );
+
+  String get emptyTicketsBody => _t(
+        es: 'Prueba ajustar los filtros o registra un nuevo reporte técnico con foto.',
+        qu: 'Maskhayta huknichay utaq musuq willakuyta rikch\'aywan qillqay.',
+        en: 'Try adjusting your filters or submit a new technical report with a photo.',
+      );
+
+  String get createTicketTitle => _t(
+        es: 'Reportar incidencia RCU',
+        qu: 'RCUman sasachakuy willay',
+        en: 'Report RCU incident',
+      );
+
+  String get ticketTitleLabel => _t(
+        es: 'Título breve del problema',
+        qu: 'Sasachakuypa sutin',
+        en: 'Short incident title',
+      );
+
+  String get ticketAreaLabel => _t(
+        es: 'Área de servicio RCU',
+        qu: 'RCU yanapakuy t\'aqa',
+        en: 'RCU service area',
+      );
+
+  String get ticketLocationLabel => _t(
+        es: 'Ubicación exacta (Pabellón / Aula / Oficina)',
+        qu: 'Maypi kashan (Wasi / Yachaywasi / Oficina)',
+        en: 'Exact location (Building / Room / Office)',
+      );
+
+  String get ticketDescriptionLabel => _t(
+        es: 'Descripción detallada del incidente',
+        qu: 'Sasachakuymanta allin willakuy',
+        en: 'Detailed incident description',
+      );
+
+  String get submitReportButton => _t(
+        es: 'Publicar incidencia',
+        qu: 'Willakuyta apachiy',
+        en: 'Submit incident',
+      );
+
+  String get ticketDetailTitle => _t(
+        es: 'Detalle de Incidencia',
+        qu: 'Sasachakuymanta qhaway',
+        en: 'Incident Detail',
+      );
+
+  String get ticketNotFound => _t(
+        es: 'No se encontró el ticket solicitado.',
+        qu: 'Mañakusqayki ticket mana tarisqachu.',
+        en: 'The requested ticket was not found.',
+      );
+
+  String get auditTimelineTitle => _t(
+        es: 'Línea de tiempo y auditoría',
+        qu: 'Imakuna rurasqa qillqa',
+        en: 'Audit timeline',
+      );
+
+  String get actionsSectionTitle => _t(
+        es: 'Acciones operativas',
+        qu: 'Ruraykuna',
+        en: 'Workflow actions',
+      );
+
+  String get selfAssignButton => _t(
+        es: 'Tomar ticket (Autoasignarme)',
+        qu: 'Kay ticketa hap\'iy',
+        en: 'Take ticket (Self-assign)',
+      );
+
+  String get startProgressButton => _t(
+        es: 'Iniciar atención',
+        qu: 'Allichayta qallariy',
+        en: 'Start work',
+      );
+
+  String get markResolvedButton => _t(
+        es: 'Marcar como resuelto',
+        qu: 'Allichasqaña churay',
+        en: 'Mark as resolved',
+      );
+
+  String get closeTicketButton => _t(
+        es: 'Cerrar ticket',
+        qu: 'Ticketa wichq\'ay',
+        en: 'Close ticket',
+      );
+
+  String get cancelTicketButton => _t(
+        es: 'Cancelar ticket',
+        qu: 'Ticketa chinkachiy',
+        en: 'Cancel ticket',
+      );
+
+  String get assignTechButton => _t(
+        es: 'Asignar / Reasignar técnico',
+        qu: 'Allichaqta churay',
+        en: 'Assign / Reassign technician',
+      );
+
+  String get changePriorityButton => _t(
+        es: 'Cambiar prioridad',
+        qu: 'Ñawpaqman churayta huknichay',
+        en: 'Change priority',
+      );
+
+  String get priorityLockedHint => _t(
+        es: 'Prioridad bloqueada: la regla RCU impide modificarla tras la primera asignación.',
+        qu: 'Ñawpaqman churay wichq\'asqa: huk allichaq qusqaña kasqanrayku.',
+        en: 'Priority locked: RCU rule prevents changes after the first assignment.',
+      );
+
+  String get terminalStateHint => _t(
+        es: 'Estado terminal inmutable: este ticket ya finalizó y conserva su historial intacto.',
+        qu: 'Tukusqa ticket: manañam huknichayta atikunchu.',
+        en: 'Immutable terminal state: this ticket is finalized and cannot be edited.',
+      );
+
+  String get solutionSectionTitle => _t(
+        es: 'Diagnóstico y solución técnica',
+        qu: 'Imayna allichasqa willakuy',
+        en: 'Technical diagnosis & solution',
+      );
+
+  String get solutionRequiredLabel => _t(
+        es: 'Describe la solución aplicada (obligatorio, mín. 5 caracteres)',
+        qu: 'Imayna allichasqaykita qillqay (5 qillqamanta aswan)',
+        en: 'Describe the applied solution (required, min. 5 chars)',
       );
 
   String get blockReadyPlaceholder => _t(

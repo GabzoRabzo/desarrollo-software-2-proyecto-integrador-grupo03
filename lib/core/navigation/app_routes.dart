@@ -35,4 +35,8 @@ abstract final class AppRoutes {
   /// Escáner QR de campo para abrir un ticket al instante.
   static const String scanQr = '/scan-qr';
   static const String scanQrName = 'scan-qr';
+
+  /// Formulario de creación de nueva incidencia con fotografía.
+  static const String createTicket = '/create-ticket';
+  static const String createTicketName = 'create-ticket';
 }
