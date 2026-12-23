@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore para RCU Móvil UNSAAC (Bloque 3).
+// Implementan control de acceso basado en 3 roles (requester, technician, admin),
+// validación de esquema, inmutabilidad de estados terminales y bitácora de eventos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Lee el rol oficial del usuario desde su documento en /users/{uid}.
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    function isTechnician() {
+      return isSignedIn() && userRole() == 'technician';
+    }
+
+    function isStaffOrAdmin() {
+      return isAdmin() || isTechnician();
+    }
+
+    // 1. Perfiles de usuario: nadie puede auto-elevar su rol a technician/admin.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isStaffOrAdmin());
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'requester';
+
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.auth.uid == userId
+            && request.resource.data.role == resource.data.role);
+
+      allow delete: if isAdmin();
+    }
+
+    // 2. Incidencias / Tickets RCU
+    match /tickets/{ticketId} {
+      // Solicitante solo lee sus propios tickets; Técnico y Admin ven la bandeja RCU.
+      allow read: if isStaffOrAdmin()
+        || (isSignedIn() && resource.data.requesterId == request.auth.uid);
+
+      // Cualquier usuario autenticado puede crear un ticket propio en estado 'pending'
+      // y prioridad inicial 'normal' (regla de negocio RCU).
+      allow create: if isSignedIn()
+        && request.resource.data.requesterId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.priority == 'normal'
+        && request.resource.data.hasBeenAssigned == false
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 4
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 8
+        && request.resource.data.location is string
+        && request.resource.data.location.size() >= 3
+        && request.resource.data.area in ['network', 'cabling', 'software', 'hardware'];
+
+      // Actualización gobernada por rol e inmutabilidad terminal:
+      // - Ningún ticket en estado 'closed' o 'cancelled' puede volver a editarse.
+      // - Cerrar ('closed') exige el campo 'solution' de al menos 5 caracteres.
+      // - Cambiar 'priority' solo lo hace el admin y únicamente si hasBeenAssigned == false.
+      allow update: if isSignedIn()
+        && !(resource.data.status in ['closed', 'cancelled'])
+        && request.resource.data.requesterId == resource.data.requesterId
+        && request.resource.data.status in ['pending', 'assigned', 'inProgress', 'resolved', 'closed', 'cancelled']
+        && request.resource.data.priority in ['low', 'normal', 'high', 'critical']
+        && (request.resource.data.status != 'closed'
+            || (request.resource.data.solution is string && request.resource.data.solution.size() >= 5))
+        && (request.resource.data.priority == resource.data.priority
+            || (isAdmin() && resource.data.hasBeenAssigned == false))
+        && (
+          isAdmin()
+          || (isTechnician() && (
+                // Autoasignarse un pendiente o actualizar un ticket ya asignado a sí mismo
+                (resource.data.status == 'pending' && request.resource.data.assignedTechnicianId == request.auth.uid)
+                || resource.data.assignedTechnicianId == request.auth.uid
+              ))
+          || (resource.data.requesterId == request.auth.uid
+              && resource.data.status == 'pending'
+              && request.resource.data.status == 'cancelled')
+        );
+
+      allow delete: if false; // Los tickets nunca se borran físicamente (trazabilidad).
+
+      // 3. Bitácora inmutable de eventos (solo lectura y anexado, jamás edición ni borrado)
+      match /events/{eventId} {
+        allow read: if isStaffOrAdmin()
+          || (isSignedIn() && get(/databases/$(database)/documents/tickets/$(ticketId)).data.requesterId == request.auth.uid);
+
+        allow create: if isSignedIn()
+          && request.resource.data.actorId == request.auth.uid
+          && request.resource.data.type in [
+            'created', 'assigned', 'reassigned', 'statusChanged', 'priorityChanged', 'closed', 'cancelled'
+          ];
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}
