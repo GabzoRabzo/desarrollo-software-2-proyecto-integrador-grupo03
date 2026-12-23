@@ -11,6 +11,7 @@ import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_state.dart
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/login_page.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/profile_page.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/register_page.dart';
+import 'package:rcu_movil_unsaac/features/qr/presentation/pages/qr_scanner_page.dart';
 import 'package:rcu_movil_unsaac/features/splash/presentation/pages/splash_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/module_placeholder_page.dart';
 
@@ -104,10 +105,16 @@ GoRouter createAppRouter({
             title: 'Detalle de Ticket',
             subtitle: 'Seguimiento, foto ampliada, QR y línea de tiempo',
             icon: Icons.confirmation_number_outlined,
-            nextBlockLabel: 'Se implementa en Bloques 4 y 5',
+            nextBlockLabel: 'Se implementa en Bloque 5',
             ticketId: id,
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.scanQr,
+        name: AppRoutes.scanQrName,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const QrScannerPage(),
       ),
       StatefulShellRoute.indexedStack(
         parentNavigatorKey: rootKey,
