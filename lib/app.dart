@@ -40,7 +40,7 @@ class RcuMovilApp extends StatefulWidget {
     this.authBloc,
     this.themePreferences,
     this.localePreferences,
-    this.initialThemeMode = ThemeMode.system,
+    this.initialThemeMode = ThemeMode.light,
     this.initialSeedColor = AppTheme.defaultSeed,
     this.initialLanguage = AppLanguage.es,
     this.router,
