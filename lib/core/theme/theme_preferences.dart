@@ -26,7 +26,7 @@ class SharedThemePreferences implements ThemePreferences {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       'system' => ThemeMode.system,
-      _ => ThemeMode.system,
+      _ => ThemeMode.light,
     };
   }
 

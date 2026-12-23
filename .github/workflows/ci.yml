@@ -1,0 +1,39 @@
+name: CI — RCU Móvil UNSAAC
+
+on:
+  push:
+    branches: [main, develop, 'feat/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  verify:
+    name: Análisis estático, pruebas, cobertura y auditoría de secretos
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Flutter estable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      - name: Análisis estático (flutter analyze)
+        run: flutter analyze --no-fatal-infos
+
+      - name: Pruebas unitarias y de widgets con cobertura
+        run: flutter test --coverage
+
+      - name: Verificar que no existan secretos versionados
+        run: |
+          if git ls-files | grep -E '(google-services\.json$|GoogleService-Info\.plist$|key\.properties$|\.jks$|\.keystore$|\.env$)'; then
+            echo "ERROR: Se detectaron archivos sensibles rastreados en Git."
+            exit 1
+          fi
+          echo "OK: Cero archivos secretos rastreados en Git."

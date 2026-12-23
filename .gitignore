@@ -56,3 +56,5 @@ android/keystore/
 *.keystore
 /build/symbols/
 .env
+*.apk
+*.aab

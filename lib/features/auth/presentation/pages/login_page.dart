@@ -5,14 +5,17 @@ import 'package:rcu_movil_unsaac/core/l10n/app_language.dart';
 import 'package:rcu_movil_unsaac/core/l10n/app_strings.dart';
 import 'package:rcu_movil_unsaac/core/l10n/locale_cubit.dart';
 import 'package:rcu_movil_unsaac/core/navigation/app_routes.dart';
+import 'package:rcu_movil_unsaac/core/theme/app_theme.dart';
 import 'package:rcu_movil_unsaac/features/auth/data/repositories/in_memory_auth_repository.dart';
 import 'package:rcu_movil_unsaac/features/auth/domain/auth_validators.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_event.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_state.dart';
 
-/// Pantalla de inicio de sesión con soporte trilingüe (ES/QU/EN), accesibilidad
-/// Material 3, recuperación de contraseña y accesos demo en modo local.
+/// Pantalla de inicio de sesión con estética institucional UNSAAC (heredada de
+/// la Unidad I: Granate `#7A1B28`, Dorado `#C9A227`, escudo oficial y tarjeta
+/// limpia), soporte trilingüe (ES/QU/EN), recuperación de contraseña y accesos
+/// demo en modo local.
 class LoginPage extends StatefulWidget {
   const LoginPage({
     super.key,
@@ -112,12 +115,34 @@ class _LoginPageState extends State<LoginPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          s.appTitle,
-          style: const TextStyle(fontWeight: FontWeight.w700),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Image.asset(
+            'assets/images/logounsaac_hd.png',
+            errorBuilder: (_, _, _) => const Icon(Icons.school_rounded),
+          ),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              s.appTitle,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const Text(
+              'UNSAAC · FIEEIM · EPIIS · Grupo 03',
+              style: TextStyle(
+                fontSize: 11,
+                color: Color(0xFFF2D98B),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
         actions: [
-          // Selector rápido de idioma (ES / QU / EN) accesible desde el login
           Semantics(
             label: s.languageSectionTitle,
             button: true,
@@ -171,199 +196,271 @@ class _LoginPageState extends State<LoginPage> {
             return SafeArea(
               child: Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(20),
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 440),
-                    child: Form(
-                      key: _formKey,
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      elevation: 3,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Center(
-                            child: CircleAvatar(
-                              radius: 34,
-                              backgroundColor: scheme.primaryContainer,
-                              child: Icon(
-                                Icons.router_rounded,
-                                size: 36,
-                                color: scheme.onPrimaryContainer,
-                              ),
+                          // Cabecera institucional Granate + Dorado (estilo Unidad I)
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+                            decoration: const BoxDecoration(
+                              gradient: AppTheme.headerGradient,
                             ),
-                          ),
-                          const SizedBox(height: 14),
-                          Text(
-                            s.loginTitle,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            s.loginSubtitle,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: scheme.onSurfaceVariant),
-                          ),
-                          const SizedBox(height: 8),
-                          Center(
-                            child: Chip(
-                              avatar: Icon(
-                                Icons.public_rounded,
-                                size: 16,
-                                color: scheme.primary,
-                              ),
-                              label: Text(
-                                s.odsBadge,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 22),
-                          TextFormField(
-                            controller: _emailController,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            decoration: InputDecoration(
-                              labelText: s.emailLabel,
-                              hintText: 'usuario@unsaac.edu.pe',
-                              prefixIcon: const Icon(Icons.email_outlined),
-                            ),
-                            validator: (v) =>
-                                AuthValidators.validateEmail(v, s),
-                          ),
-                          const SizedBox(height: 14),
-                          TextFormField(
-                            controller: _passwordController,
-                            obscureText: _obscurePassword,
-                            textInputAction: TextInputAction.done,
-                            onFieldSubmitted: (_) => _submit(),
-                            decoration: InputDecoration(
-                              labelText: s.passwordLabel,
-                              prefixIcon: const Icon(Icons.lock_outline_rounded),
-                              suffixIcon: IconButton(
-                                tooltip: _obscurePassword
-                                    ? 'Mostrar contraseña'
-                                    : 'Ocultar contraseña',
-                                icon: Icon(
-                                  _obscurePassword
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                ),
-                                onPressed: () => setState(
-                                  () => _obscurePassword = !_obscurePassword,
-                                ),
-                              ),
-                            ),
-                            validator: (v) =>
-                                AuthValidators.validatePassword(v, s),
-                          ),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () => _showForgotPasswordDialog(s),
-                              child: Text(s.forgotPassword),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          FilledButton(
-                            onPressed: isLoading ? null : _submit,
-                            child: isLoading
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(
-                                    s.loginTitle,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                          ),
-                          const SizedBox(height: 14),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                s.noAccountPrompt,
-                                style: TextStyle(
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: isLoading
-                                    ? null
-                                    : () => context
-                                        .pushNamed(AppRoutes.registerName),
-                                child: Text(s.registerAction),
-                              ),
-                            ],
-                          ),
-                          if (widget.showDemoShortcuts) ...[
-                            const Divider(height: 28),
-                            Text(
-                              s.demoAccountsTitle,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: 8,
-                              runSpacing: 8,
+                            child: Column(
                               children: [
-                                ActionChip(
-                                  avatar: const Icon(
-                                    Icons.person_outline_rounded,
-                                    size: 18,
+                                Container(
+                                  width: 64,
+                                  height: 64,
+                                  padding: const EdgeInsets.all(6),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: AppTheme.heraldicGold,
+                                      width: 2,
+                                    ),
                                   ),
-                                  label: Text(s.roleLabel('requester')),
-                                  onPressed: isLoading
-                                      ? null
-                                      : () => _fillDemo(
-                                            InMemoryAuthRepository
-                                                .demoRequester.email,
-                                          ),
+                                  child: Image.asset(
+                                    'assets/images/logounsaac_hd.png',
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.router_rounded,
+                                      size: 34,
+                                      color: AppTheme.defaultSeed,
+                                    ),
+                                  ),
                                 ),
-                                ActionChip(
-                                  avatar: const Icon(
-                                    Icons.build_outlined,
-                                    size: 18,
+                                const SizedBox(height: 12),
+                                Text(
+                                  s.loginTitle,
+                                  textAlign: TextAlign.center,
+                                  style:
+                                      theme.textTheme.headlineSmall?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
                                   ),
-                                  label: Text(s.roleLabel('technician')),
-                                  onPressed: isLoading
-                                      ? null
-                                      : () => _fillDemo(
-                                            InMemoryAuthRepository
-                                                .demoTechnician.email,
-                                          ),
                                 ),
-                                ActionChip(
-                                  avatar: const Icon(
-                                    Icons.admin_panel_settings_outlined,
-                                    size: 18,
+                                const SizedBox(height: 4),
+                                Text(
+                                  s.loginSubtitle,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Color(0xFFF2D98B),
+                                    fontSize: 13,
                                   ),
-                                  label: Text(s.roleLabel('admin')),
-                                  onPressed: isLoading
-                                      ? null
-                                      : () => _fillDemo(
-                                            InMemoryAuthRepository
-                                                .demoAdmin.email,
+                                ),
+                                const SizedBox(height: 10),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: AppTheme.heraldicGold
+                                          .withValues(alpha: 0.7),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.public_rounded,
+                                        size: 15,
+                                        color: AppTheme.heraldicGold,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Flexible(
+                                        child: Text(
+                                          s.odsBadge,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w700,
                                           ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
-                          ],
+                          ),
+                          // Cuerpo del formulario dentro de la tarjeta blanca
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                            child: Form(
+                              key: _formKey,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  TextFormField(
+                                    controller: _emailController,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.next,
+                                    decoration: InputDecoration(
+                                      labelText: s.emailLabel,
+                                      hintText: 'usuario@unsaac.edu.pe',
+                                      prefixIcon:
+                                          const Icon(Icons.email_outlined),
+                                    ),
+                                    validator: (v) =>
+                                        AuthValidators.validateEmail(v, s),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  TextFormField(
+                                    controller: _passwordController,
+                                    obscureText: _obscurePassword,
+                                    textInputAction: TextInputAction.done,
+                                    onFieldSubmitted: (_) => _submit(),
+                                    decoration: InputDecoration(
+                                      labelText: s.passwordLabel,
+                                      prefixIcon: const Icon(
+                                        Icons.lock_outline_rounded,
+                                      ),
+                                      suffixIcon: IconButton(
+                                        tooltip: _obscurePassword
+                                            ? 'Mostrar contraseña'
+                                            : 'Ocultar contraseña',
+                                        icon: Icon(
+                                          _obscurePassword
+                                              ? Icons.visibility_outlined
+                                              : Icons.visibility_off_outlined,
+                                        ),
+                                        onPressed: () => setState(
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
+                                        ),
+                                      ),
+                                    ),
+                                    validator: (v) =>
+                                        AuthValidators.validatePassword(v, s),
+                                  ),
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: TextButton(
+                                      onPressed: isLoading
+                                          ? null
+                                          : () => _showForgotPasswordDialog(s),
+                                      child: Text(s.forgotPassword),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  FilledButton(
+                                    onPressed: isLoading ? null : _submit,
+                                    child: isLoading
+                                        ? const SizedBox(
+                                            width: 22,
+                                            height: 22,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2.2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : Text(
+                                            s.loginTitle,
+                                            style: const TextStyle(
+                                              fontSize: 15.5,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Wrap(
+                                    alignment: WrapAlignment.center,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
+                                      Text(
+                                        s.noAccountPrompt,
+                                        style: TextStyle(
+                                          color: scheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: isLoading
+                                            ? null
+                                            : () => context.pushNamed(
+                                                  AppRoutes.registerName,
+                                                ),
+                                        child: Text(s.registerAction),
+                                      ),
+                                    ],
+                                  ),
+                                  if (widget.showDemoShortcuts) ...[
+                                    const Divider(height: 26),
+                                    Text(
+                                      s.demoAccountsTitle,
+                                      textAlign: TextAlign.center,
+                                      style:
+                                          theme.textTheme.labelMedium?.copyWith(
+                                        color: scheme.onSurfaceVariant,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Wrap(
+                                      alignment: WrapAlignment.center,
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        ActionChip(
+                                          avatar: Icon(
+                                            Icons.person_outline_rounded,
+                                            size: 18,
+                                            color: scheme.primary,
+                                          ),
+                                          label: Text(s.roleLabel('requester')),
+                                          onPressed: isLoading
+                                              ? null
+                                              : () => _fillDemo(
+                                                    InMemoryAuthRepository
+                                                        .demoRequester.email,
+                                                  ),
+                                        ),
+                                        ActionChip(
+                                          avatar: Icon(
+                                            Icons.build_outlined,
+                                            size: 18,
+                                            color: scheme.primary,
+                                          ),
+                                          label:
+                                              Text(s.roleLabel('technician')),
+                                          onPressed: isLoading
+                                              ? null
+                                              : () => _fillDemo(
+                                                    InMemoryAuthRepository
+                                                        .demoTechnician.email,
+                                                  ),
+                                        ),
+                                        ActionChip(
+                                          avatar: Icon(
+                                            Icons.admin_panel_settings_outlined,
+                                            size: 18,
+                                            color: scheme.primary,
+                                          ),
+                                          label: Text(s.roleLabel('admin')),
+                                          onPressed: isLoading
+                                              ? null
+                                              : () => _fillDemo(
+                                                    InMemoryAuthRepository
+                                                        .demoAdmin.email,
+                                                  ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),

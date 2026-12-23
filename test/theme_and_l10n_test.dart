@@ -35,7 +35,7 @@ void main() {
     test('SharedThemePreferences recupera valor seguro ante dato corrupto', () async {
       SharedPreferences.setMockInitialValues({'rcu_theme_mode_v1': 'invalido'});
       final prefs = SharedThemePreferences(await SharedPreferences.getInstance());
-      expect(await prefs.loadMode(), ThemeMode.system);
+      expect(await prefs.loadMode(), ThemeMode.light);
     });
   });
 

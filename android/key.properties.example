@@ -1,0 +1,7 @@
+# Plantilla de configuración de firma Android Release (Guía 10).
+# Copiar como `android/key.properties` localmente y completar con los valores reales.
+# NUNCA subir `android/key.properties` ni archivos `.jks` al repositorio Git.
+storePassword=CAMBIAR_PASSWORD_KEYSTORE
+keyPassword=CAMBIAR_PASSWORD_CLAVE
+keyAlias=rcu-unsaac-release
+storeFile=rcu-release.jks

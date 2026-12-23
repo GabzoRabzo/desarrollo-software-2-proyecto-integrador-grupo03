@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rcu_movil_unsaac/core/l10n/app_strings.dart';
 import 'package:rcu_movil_unsaac/core/navigation/app_routes.dart';
+import 'package:rcu_movil_unsaac/core/widgets/ods_institutional_banner.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_state.dart';
 import 'package:rcu_movil_unsaac/features/tickets/domain/entities/ticket.dart';
@@ -36,6 +37,8 @@ class _MyReportsPageState extends State<MyReportsPage> {
         authState is AuthAuthenticated ? authState.user : null;
     final isStaff = currentUser?.role.isStaffOrAdmin ?? false;
 
+    final appBarFg = theme.appBarTheme.foregroundColor ?? scheme.onPrimary;
+
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -45,7 +48,7 @@ class _MyReportsPageState extends State<MyReportsPage> {
             Text(
               s.myReportsSubtitle,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurfaceVariant,
+                color: appBarFg.withValues(alpha: 0.85),
               ),
             ),
           ],
@@ -108,6 +111,10 @@ class _MyReportsPageState extends State<MyReportsPage> {
             children: [
               if (ready?.isSaving == true)
                 const LinearProgressIndicator(minHeight: 3),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: OdsInstitutionalBanner(subtitle: s.myReportsSubtitle),
+              ),
               // Resumen compacto de estados del usuario
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
