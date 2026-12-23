@@ -1,0 +1,47 @@
+# RCU Móvil UNSAAC — Proyecto Integrador (Grupo 03)
+
+Aplicación móvil en **Flutter** para la gestión visual y trazable de incidencias técnicas de la **Oficina de Red de Comunicaciones de la UNSAAC (RCU)**, alineada al **ODS 9 (Infraestructura TIC Resiliente — Metas 9.1 y 9.c)** y complementariamente al **ODS 4 (Meta 4.a)**.
+
+- **Integrantes (Grupo 03):**
+  - Jairo Jaser Rodriguez Ccoyto (`221451`)
+  - Joan Gonzalo Quispe Checya (`220552`)
+- **Asignatura:** Desarrollo de Software II (`IF616BIN`) — UNSAAC 2026-II
+- **Docente:** Mtro. Ing. Yover Collantes Valer
+
+> **Nota sobre el alcance del proyecto:** Conforme a la retroalimentación recibida del docente tras la Unidad I, el Grupo 03 replanteó el proyecto desde una arquitectura limpia en Flutter orientada a la problemática real de la Oficina de Red de Comunicaciones de la UNSAAC (**RCU Móvil UNSAAC**), aplicando de manera progresiva todos los patrones y buenas prácticas de las Guías 01 a 10.
+
+---
+
+## Estado Actual del Proyecto (Bloques 1 y 2 Completados)
+
+| Bloque | Alcance | Estado |
+|---|---|---|
+| **Bloque 1** | Arquitectura Clean, Material 3 (Claro/Oscuro/Sistema + semillas UNSAAC), **3 idiomas en vivo (Español, Quechua cusqueño e Inglés)** y configuración externa (`--dart-define` para Cloudinary). | ✅ Completado |
+| **Bloque 2** | Autenticación con **3 roles** (`requester`, `technician`, `admin`), `AuthBloc`, recuperación de contraseña, capa `FirebaseAuthRepository` + `InMemoryAuthRepository` y navegación protegida **RBAC con `GoRouter`**. | ✅ Completado |
+| **Bloque 3** | Dominio de Tickets RCU, máquina de estados inmutable, `events`, `FirestoreTicketRepository` y `firestore.rules`. | ⏳ Pendiente |
+| **Bloque 4** | Cámara/Galería + Cloudinary API REST + Código QR por ticket. | ⏳ Pendiente |
+| **Bloque 5** | Bandeja visual tipo tarjetas con foto, creación de reportes y detalle con línea de tiempo. | ⏳ Pendiente |
+| **Bloque 6** | Panel Analítico (`fl_chart`), tiempo promedio de atención y CSV sin PII. | ⏳ Pendiente |
+| **Bloque 7** | Integración E2E, cobertura, CI GitHub Actions, APK firmado e Informe ICACIT. | ⏳ Pendiente |
+
+---
+
+## Cuentas de Demostración (Modo Local sin Firebase)
+
+Mientras se vincula el proyecto real de Firebase (`google-services.json`), la app arranca automáticamente en modo local con 3 cuentas sintéticas (contraseña: `rcu123`):
+
+| Rol | Correo | Pantalla inicial | Pestañas visibles |
+|---|---|---|---|
+| **Solicitante UNSAAC** | `solicitante@unsaac.edu.pe` | `/my-tickets` | `Reportes`, `Perfil` |
+| **Técnico RCU** | `tecnico@unsaac.edu.pe` | `/tickets` | `Bandeja`, `Reportes`, `Panel`, `Perfil` |
+| **Administrador RCU** | `admin@unsaac.edu.pe` | `/tickets` | `Bandeja`, `Reportes`, `Panel`, `Perfil` |
+
+---
+
+## Verificación Local
+
+```powershell
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter test
+```
