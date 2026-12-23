@@ -31,4 +31,8 @@ abstract final class AppRoutes {
   /// Detalle de un ticket por ID / código QR (deep link).
   static const String ticketDetail = '/ticket/:id';
   static const String ticketDetailName = 'ticket-detail';
+
+  /// Escáner QR de campo para abrir un ticket al instante.
+  static const String scanQr = '/scan-qr';
+  static const String scanQrName = 'scan-qr';
 }
