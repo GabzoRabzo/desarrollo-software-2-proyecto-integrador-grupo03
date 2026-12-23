@@ -36,6 +36,8 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
+    final appBarFg = theme.appBarTheme.foregroundColor ?? scheme.onPrimary;
+
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -45,7 +47,7 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
             Text(
               s.boardSubtitle,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurfaceVariant,
+                color: appBarFg.withValues(alpha: 0.85),
               ),
             ),
           ],
@@ -73,9 +75,9 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
               ),
             );
           } else if (state is TicketsReady && state.feedbackMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.feedbackMessage!)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.feedbackMessage!)));
           }
         },
         builder: (context, state) {
@@ -102,7 +104,8 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
           }
 
           final tickets = ready.visibleTickets;
-          final hasFilters = ready.statusFilter != null ||
+          final hasFilters =
+              ready.statusFilter != null ||
               ready.areaFilter != null ||
               ready.priorityFilter != null ||
               ready.searchQuery.trim().isNotEmpty;
@@ -126,9 +129,9 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                             icon: const Icon(Icons.close_rounded),
                             onPressed: () {
                               _searchCtrl.clear();
-                              context
-                                  .read<TicketsBloc>()
-                                  .add(const TicketsSearchChanged(''));
+                              context.read<TicketsBloc>().add(
+                                const TicketsSearchChanged(''),
+                              );
                             },
                           )
                         : null,
@@ -148,8 +151,8 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                         label: Text(s.filterAll),
                         selected: ready.statusFilter == null,
                         onSelected: (_) => context.read<TicketsBloc>().add(
-                              const TicketsFiltersChanged(clearStatus: true),
-                            ),
+                          const TicketsFiltersChanged(clearStatus: true),
+                        ),
                       ),
                     ),
                     for (final st in TicketStatus.values)
@@ -165,11 +168,11 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                           selected: ready.statusFilter == st,
                           onSelected: (selected) =>
                               context.read<TicketsBloc>().add(
-                                    TicketsFiltersChanged(
-                                      statusFilter: selected ? st : null,
-                                      clearStatus: !selected,
-                                    ),
-                                  ),
+                                TicketsFiltersChanged(
+                                  statusFilter: selected ? st : null,
+                                  clearStatus: !selected,
+                                ),
+                              ),
                         ),
                       ),
                   ],
@@ -187,19 +190,16 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
-                          avatar: Icon(
-                            TicketVisuals.areaIcon(area),
-                            size: 15,
-                          ),
+                          avatar: Icon(TicketVisuals.areaIcon(area), size: 15),
                           label: Text(s.areaLabel(area.name)),
                           selected: ready.areaFilter == area,
                           onSelected: (selected) =>
                               context.read<TicketsBloc>().add(
-                                    TicketsFiltersChanged(
-                                      areaFilter: selected ? area : null,
-                                      clearArea: !selected,
-                                    ),
-                                  ),
+                                TicketsFiltersChanged(
+                                  areaFilter: selected ? area : null,
+                                  clearArea: !selected,
+                                ),
+                              ),
                         ),
                       ),
                   ],
@@ -233,7 +233,10 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                               ),
                             );
                         },
-                        icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
+                        icon: const Icon(
+                          Icons.filter_alt_off_outlined,
+                          size: 18,
+                        ),
                         label: Text(s.clearFilters),
                       ),
                   ],
@@ -256,11 +259,11 @@ class _TicketsBoardPageState extends State<TicketsBoardPage> {
                               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                mainAxisSpacing: 12,
-                                crossAxisSpacing: 12,
-                                childAspectRatio: 1.05,
-                              ),
+                                    crossAxisCount: 2,
+                                    mainAxisSpacing: 12,
+                                    crossAxisSpacing: 12,
+                                    childAspectRatio: 1.05,
+                                  ),
                               itemCount: tickets.length,
                               itemBuilder: (context, index) {
                                 final ticket = tickets[index];

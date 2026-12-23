@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rcu_movil_unsaac/core/l10n/app_strings.dart';
+import 'package:rcu_movil_unsaac/core/widgets/ods_institutional_banner.dart';
 import 'package:rcu_movil_unsaac/features/dashboard/domain/entities/metrics_data.dart';
 import 'package:rcu_movil_unsaac/features/dashboard/domain/metrics_calculator.dart';
 import 'package:rcu_movil_unsaac/features/dashboard/domain/metrics_csv_exporter.dart';
@@ -142,6 +143,9 @@ class _DashboardPageState extends State<DashboardPage> {
           areaFilter: _areaFilter,
         );
 
+        final appBarFg =
+            theme.appBarTheme.foregroundColor ?? scheme.onPrimary;
+
         return Scaffold(
           appBar: AppBar(
             title: Column(
@@ -151,7 +155,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 Text(
                   s.dashboardSubtitle,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                    color: appBarFg.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -167,8 +171,11 @@ class _DashboardPageState extends State<DashboardPage> {
           body: state is TicketsInitial || state is TicketsLoading
               ? const Center(child: CircularProgressIndicator())
               : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                   children: [
+                    // Banner institucional ODS 9 (identidad visual Unidad I)
+                    OdsInstitutionalBanner(subtitle: s.dashboardSubtitle),
+                    const SizedBox(height: 12),
                     // Filtro de ventana temporal
                     SegmentedButton<DashboardPeriod>(
                       segments: [
@@ -270,7 +277,47 @@ class _DashboardPageState extends State<DashboardPage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 12),
+                    // Barra de cumplimiento de resolución ODS 9 (inspirada en Unidad I)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'Cumplimiento de Resolución RCU (ODS 9)',
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  '${metrics.resolutionRatePercent.toStringAsFixed(1)}%',
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                    color: scheme.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: LinearProgressIndicator(
+                                value: (metrics.resolutionRatePercent / 100.0)
+                                    .clamp(0.0, 1.0),
+                                minHeight: 8,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     // 3 gráficas fl_chart aisladas en RepaintBoundary
                     AreaPieChartCard(slices: metrics.byArea),
                     const SizedBox(height: 12),
