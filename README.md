@@ -12,7 +12,7 @@ Aplicación móvil en **Flutter** para la gestión visual y trazable de incidenc
 
 ---
 
-## Estado Actual del Proyecto (Bloques 1 a 4 Completados)
+## Estado Actual del Proyecto (Bloques 1 a 6 Completados)
 
 | Bloque | Alcance | Estado |
 |---|---|---|
@@ -20,8 +20,8 @@ Aplicación móvil en **Flutter** para la gestión visual y trazable de incidenc
 | **Bloque 2** | Autenticación con **3 roles** (`requester`, `technician`, `admin`), `AuthBloc`, recuperación de contraseña, capa `FirebaseAuthRepository` + `InMemoryAuthRepository` y navegación protegida **RBAC con `GoRouter`**. | ✅ Completado |
 | **Bloque 3** | Dominio de Tickets RCU (`Ticket`, `TicketEvent`), máquina de estados inmutable (`TicketRules`), `FirestoreTicketRepository` (batch atómico + offline), `InMemoryTicketRepository`, `TicketsBloc`, `firestore.rules` e índices. | ✅ Completado |
 | **Bloque 4** | Cámara/Galería (`image_picker`), API REST **Cloudinary** (`http`, timeout 15 s, 1 reintento solo transitorio, límite 5 MB, respaldo local) + **Código QR** por ticket (`qr_flutter` + `mobile_scanner` + ingreso manual). | ✅ Completado |
-| **Bloque 5** | Bandeja visual tipo tarjetas con foto, creación de reportes y detalle con línea de tiempo. | ⏳ Pendiente |
-| **Bloque 6** | Panel Analítico (`fl_chart`), tiempo promedio de atención y CSV sin PII. | ⏳ Pendiente |
+| **Bloque 5** | Bandeja visual estilo Marketplace con fotos (`TicketsBoardPage`), `MyReportsPage`, formulario `CreateTicketPage`, y `TicketDetailPage` con zoom, QR, auditoría en vivo, `Semantics` y acciones RBAC. | ✅ Completado |
+| **Bloque 6** | Panel Analítico (`DashboardPage`) con motor puro O(n) `MetricsCalculator`, 3 gráficas `fl_chart` aisladas con `RepaintBoundary` (`PieChart`, `BarChart`, `LineChart`), filtros por periodo/área, benchmark 1k/10k y exportación **CSV sin PII**. | ✅ Completado |
 | **Bloque 7** | Integración E2E, cobertura, CI GitHub Actions, APK firmado e Informe ICACIT. | ⏳ Pendiente |
 
 ---

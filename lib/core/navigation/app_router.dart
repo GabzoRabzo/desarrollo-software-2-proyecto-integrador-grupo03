@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rcu_movil_unsaac/core/config/firebase_status.dart';
-import 'package:rcu_movil_unsaac/core/l10n/app_strings.dart';
 import 'package:rcu_movil_unsaac/core/navigation/app_routes.dart';
 import 'package:rcu_movil_unsaac/core/navigation/go_router_refresh_stream.dart';
 import 'package:rcu_movil_unsaac/core/navigation/route_error_page.dart';
@@ -11,10 +10,10 @@ import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_state.dart
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/login_page.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/profile_page.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/register_page.dart';
+import 'package:rcu_movil_unsaac/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:rcu_movil_unsaac/features/qr/presentation/pages/qr_scanner_page.dart';
 import 'package:rcu_movil_unsaac/features/splash/presentation/pages/splash_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/create_ticket_page.dart';
-import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/module_placeholder_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/my_reports_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/ticket_detail_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/tickets_board_page.dart';
@@ -155,15 +154,7 @@ GoRouter createAppRouter({
               GoRoute(
                 path: AppRoutes.dashboard,
                 name: AppRoutes.dashboardName,
-                builder: (context, state) {
-                  final s = AppStrings.of(context);
-                  return ModulePlaceholderPage(
-                    title: s.navDashboard,
-                    subtitle: 'Métricas RCU, gráficas fl_chart y CSV sin PII',
-                    icon: Icons.bar_chart_rounded,
-                    nextBlockLabel: 'Se implementa en Bloque 6',
-                  );
-                },
+                builder: (context, state) => const DashboardPage(),
               ),
             ],
           ),

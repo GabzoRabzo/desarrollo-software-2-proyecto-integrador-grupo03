@@ -527,9 +527,70 @@ class AppStrings {
         en: 'Describe the applied solution (required, min. 5 chars)',
       );
 
-  String get blockReadyPlaceholder => _t(
-        es: 'Módulo conectado y listo para los Bloques 3–6.',
-        qu: 'Kay raphi wakichisqaña kashan 3–6 llamk\'aykunapaq.',
-        en: 'Module wired and ready for Blocks 3–6.',
+  // --- Panel Analítico fl_chart y CSV sin PII (Bloque 6) ---
+  String get dashboardSubtitle => _t(
+        es: 'Indicadores ODS 9, gráficas RCU y exportación anónima',
+        qu: 'ODS 9 yupaykuna, RCU siq\'ikuna hinaspa CSV',
+        en: 'SDG 9 metrics, RCU charts, and anonymized export',
+      );
+
+  String get periodLast7Days => _t(es: '7 días', qu: '7 p\'unchay', en: '7 days');
+  String get periodLast30Days => _t(es: '30 días', qu: '30 p\'unchay', en: '30 days');
+  String get periodAllTime => _t(es: 'Todo', qu: 'Llapan', en: 'All');
+
+  String get kpiTotal => _t(es: 'Total tickets', qu: 'Llapan tickets', en: 'Total tickets');
+  String get kpiOpen => _t(es: 'En atención', qu: 'Kichasqa', en: 'Active');
+  String get kpiResolved => _t(es: 'Resueltos', qu: 'Allichasqa', en: 'Resolved');
+  String get kpiAvgHours => _t(es: 'Promedio (h)', qu: 'Chawpi pacha', en: 'Avg time (h)');
+
+  String get chartByAreaTitle => _t(
+        es: 'Distribución por área técnica RCU',
+        qu: 'RCU t\'aqakunaman rakisqa',
+        en: 'Distribution by RCU service area',
+      );
+
+  String get chartMonthlyTitle => _t(
+        es: 'Incidencias creadas vs. atendidas por mes',
+        qu: 'Killapi chaskisqa vs. allichasqa',
+        en: 'Created vs. resolved incidents per month',
+      );
+
+  String get chartCumulativeTitle => _t(
+        es: 'Cierres acumulados (tendencia ODS 9)',
+        qu: 'Huñusqa allichasqa (ODS 9)',
+        en: 'Cumulative closures (SDG 9 trend)',
+      );
+
+  String get chartCreatedSeries => _t(es: 'Creados', qu: 'Kamasqa', en: 'Created');
+  String get chartClosedSeries => _t(es: 'Atendidos', qu: 'Allichasqa', en: 'Resolved');
+
+  String get exportCsvAction => _t(
+        es: 'Exportar CSV',
+        qu: 'CSV hurquy',
+        en: 'Export CSV',
+      );
+
+  String get csvPreviewTitle => _t(
+        es: 'Exportación CSV sin datos personales (sin PII)',
+        qu: 'CSV qillqa mana runa sutiyuq',
+        en: 'Anonymized CSV export (no PII)',
+      );
+
+  String get csvNoPiiNotice => _t(
+        es: 'Privacidad garantizada: el archivo omite nombres, correos e identificadores personales.',
+        qu: 'Waqaychasqa willakuy: mana sutikunata nitaq chaskikunata churanchu.',
+        en: 'Privacy guaranteed: names, emails, and user IDs are excluded from export.',
+      );
+
+  String get copyCsvAction => _t(
+        es: 'Copiar CSV',
+        qu: 'CSV kikinchay',
+        en: 'Copy CSV',
+      );
+
+  String get csvCopiedFeedback => _t(
+        es: 'CSV anónimo copiado al portapapeles.',
+        qu: 'CSV kikinchasqaña.',
+        en: 'Anonymized CSV copied to clipboard.',
       );
 }
