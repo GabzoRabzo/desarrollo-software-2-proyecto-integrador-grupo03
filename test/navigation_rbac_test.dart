@@ -9,6 +9,9 @@ import 'package:rcu_movil_unsaac/features/auth/data/repositories/in_memory_auth_
 import 'package:rcu_movil_unsaac/features/auth/domain/entities/app_user.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:rcu_movil_unsaac/features/auth/presentation/bloc/auth_event.dart';
+import 'package:rcu_movil_unsaac/features/tickets/data/repositories/in_memory_ticket_repository.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/my_reports_page.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/tickets_board_page.dart';
 
 void main() {
   Widget buildApp({
@@ -19,6 +22,7 @@ void main() {
       latency: Duration.zero,
       initialUser: initialUser,
     );
+    final ticketRepo = InMemoryTicketRepository(latency: Duration.zero);
     final authBloc = AuthBloc(repository: repo)..add(const AuthStarted());
     final router = createAppRouter(
       authBloc: authBloc,
@@ -28,6 +32,7 @@ void main() {
     return RcuMovilApp(
       firebaseStatus: const FirebaseStatus.notConfigured(),
       authRepository: repo,
+      ticketRepository: ticketRepo,
       authBloc: authBloc,
       router: router,
     );
@@ -55,8 +60,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Redirigido automáticamente a /my-tickets
-      expect(find.text('Mis reportes e incidencias enviadas a la RCU'), findsOneWidget);
+      // Redirigido automáticamente a /my-tickets (MyReportsPage)
+      expect(find.byType(MyReportsPage), findsOneWidget);
       // Solo 2 destinos en NavigationBar (Reportes y Perfil)
       expect(find.text('Reportes'), findsWidgets);
       expect(find.text('Perfil'), findsOneWidget);
@@ -75,7 +80,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Bandeja visual de incidencias RCU con fotos'), findsOneWidget);
+      expect(find.byType(TicketsBoardPage), findsOneWidget);
       expect(find.text('Bandeja'), findsWidgets);
       expect(find.text('Reportes'), findsOneWidget);
       expect(find.text('Panel'), findsOneWidget);
