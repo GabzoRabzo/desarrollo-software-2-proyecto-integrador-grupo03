@@ -12,17 +12,25 @@ Aplicación móvil en **Flutter** para la gestión visual y trazable de incidenc
 
 ---
 
-## Estado Actual del Proyecto (Bloques 1 a 6 Completados)
+## Estado Actual del Proyecto (Proyecto Integrador Completo — Bloques 1 a 7)
 
 | Bloque | Alcance | Estado |
 |---|---|---|
-| **Bloque 1** | Arquitectura Clean, Material 3 (Claro/Oscuro/Sistema + semillas UNSAAC), **3 idiomas en vivo (Español, Quechua cusqueño e Inglés)** y configuración externa (`--dart-define` para Cloudinary). | ✅ Completado |
+| **Bloque 1** | Arquitectura Clean, Material 3 (identidad institucional UNSAAC heredada de la Unidad I: Claro/Oscuro/Sistema + 4 semillas), **3 idiomas en vivo (Español, Quechua cusqueño e Inglés)** y configuración externa (`--dart-define` para Cloudinary). | ✅ Completado |
 | **Bloque 2** | Autenticación con **3 roles** (`requester`, `technician`, `admin`), `AuthBloc`, recuperación de contraseña, capa `FirebaseAuthRepository` + `InMemoryAuthRepository` y navegación protegida **RBAC con `GoRouter`**. | ✅ Completado |
 | **Bloque 3** | Dominio de Tickets RCU (`Ticket`, `TicketEvent`), máquina de estados inmutable (`TicketRules`), `FirestoreTicketRepository` (batch atómico + offline), `InMemoryTicketRepository`, `TicketsBloc`, `firestore.rules` e índices. | ✅ Completado |
 | **Bloque 4** | Cámara/Galería (`image_picker`), API REST **Cloudinary** (`http`, timeout 15 s, 1 reintento solo transitorio, límite 5 MB, respaldo local) + **Código QR** por ticket (`qr_flutter` + `mobile_scanner` + ingreso manual). | ✅ Completado |
 | **Bloque 5** | Bandeja visual estilo Marketplace con fotos (`TicketsBoardPage`), `MyReportsPage`, formulario `CreateTicketPage`, y `TicketDetailPage` con zoom, QR, auditoría en vivo, `Semantics` y acciones RBAC. | ✅ Completado |
 | **Bloque 6** | Panel Analítico (`DashboardPage`) con motor puro O(n) `MetricsCalculator`, 3 gráficas `fl_chart` aisladas con `RepaintBoundary` (`PieChart`, `BarChart`, `LineChart`), filtros por periodo/área, benchmark 1k/10k y exportación **CSV sin PII**. | ✅ Completado |
-| **Bloque 7** | Integración E2E, cobertura, CI GitHub Actions, APK firmado e Informe ICACIT. | ⏳ Pendiente |
+| **Bloque 7** | Identidad visual institucional UNSAAC (Unidad I), prueba E2E (`integration_test/app_test.dart` + `test/e2e_full_flow_test.dart`), **49/49 pruebas** con **78.82 % de cobertura real**, CI GitHub Actions (`.github/workflows/ci.yml`), sabores Android `dev`/`prod`, APK Release firmado/ofuscado (`v1.0.0`), documentación de cierre (`docs/`) e **Informe Final ICACIT en Typst + PDF**. | ✅ Completado |
+
+---
+
+## Documentación de Cierre (`docs/`)
+- [Informe Final ICACIT (PDF)](docs/informe_proyecto_integrador_rcu_movil.pdf) · [Fuente Typst](docs/informe_proyecto_integrador_rcu_movil.typ)
+- [Manual de Usuario](docs/manual_usuario.md) · [Manual Técnico](docs/manual_tecnico.md)
+- [Informe de Seguridad y Privacidad](docs/seguridad.md) · [Cobertura (78.82 %)](docs/cobertura.md) · [Rendimiento](docs/rendimiento.md)
+- [Guion de Video (5 min)](docs/guion_video.md) · [Póster Académico](docs/poster.md)
 
 ---
 
