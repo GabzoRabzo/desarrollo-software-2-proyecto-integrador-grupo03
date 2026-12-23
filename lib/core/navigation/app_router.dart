@@ -13,7 +13,11 @@ import 'package:rcu_movil_unsaac/features/auth/presentation/pages/profile_page.d
 import 'package:rcu_movil_unsaac/features/auth/presentation/pages/register_page.dart';
 import 'package:rcu_movil_unsaac/features/qr/presentation/pages/qr_scanner_page.dart';
 import 'package:rcu_movil_unsaac/features/splash/presentation/pages/splash_page.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/create_ticket_page.dart';
 import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/module_placeholder_page.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/my_reports_page.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/ticket_detail_page.dart';
+import 'package:rcu_movil_unsaac/features/tickets/presentation/pages/tickets_board_page.dart';
 
 /// Crea la instancia declarativa de [GoRouter] con control de acceso por sesión
 /// y por rol (RBAC: `requester`, `technician`, `admin`).
@@ -101,13 +105,7 @@ GoRouter createAppRouter({
         parentNavigatorKey: rootKey,
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
-          return ModulePlaceholderPage(
-            title: 'Detalle de Ticket',
-            subtitle: 'Seguimiento, foto ampliada, QR y línea de tiempo',
-            icon: Icons.confirmation_number_outlined,
-            nextBlockLabel: 'Se implementa en Bloque 5',
-            ticketId: id,
-          );
+          return TicketDetailPage(ticketIdOrCode: id);
         },
       ),
       GoRoute(
@@ -115,6 +113,12 @@ GoRouter createAppRouter({
         name: AppRoutes.scanQrName,
         parentNavigatorKey: rootKey,
         builder: (context, state) => const QrScannerPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.createTicket,
+        name: AppRoutes.createTicketName,
+        parentNavigatorKey: rootKey,
+        builder: (context, state) => const CreateTicketPage(),
       ),
       StatefulShellRoute.indexedStack(
         parentNavigatorKey: rootKey,
@@ -129,15 +133,7 @@ GoRouter createAppRouter({
               GoRoute(
                 path: AppRoutes.ticketsBoard,
                 name: AppRoutes.ticketsBoardName,
-                builder: (context, state) {
-                  final s = AppStrings.of(context);
-                  return ModulePlaceholderPage(
-                    title: s.navFeed,
-                    subtitle: 'Bandeja visual de incidencias RCU con fotos',
-                    icon: Icons.grid_view_rounded,
-                    nextBlockLabel: 'Se implementa en Bloques 3 y 5',
-                  );
-                },
+                builder: (context, state) => const TicketsBoardPage(),
               ),
             ],
           ),
@@ -148,15 +144,7 @@ GoRouter createAppRouter({
               GoRoute(
                 path: AppRoutes.myReports,
                 name: AppRoutes.myReportsName,
-                builder: (context, state) {
-                  final s = AppStrings.of(context);
-                  return ModulePlaceholderPage(
-                    title: s.navMyReports,
-                    subtitle: 'Mis reportes e incidencias enviadas a la RCU',
-                    icon: Icons.assignment_rounded,
-                    nextBlockLabel: 'Se implementa en Bloques 3, 4 y 5',
-                  );
-                },
+                builder: (context, state) => const MyReportsPage(),
               ),
             ],
           ),
